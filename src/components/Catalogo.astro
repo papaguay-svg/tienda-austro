@@ -1,0 +1,89 @@
+---
+import { productos } from "../data/productos.js";
+---
+
+<div class="page-container">
+  <h1 class="page-title">Catálogo</h1>
+  <p class="page-subtitle">Mostrando {productos.length} productos</p>
+
+  <div class="products-grid">
+    {productos.map((item) => (
+      <article class="product-card">
+        <div class:list={["product-image", item.bgClass]}>
+          {item.tipoSvg === "sombrero" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <ellipse cx="80" cy="82" rx="62" ry="16" fill="#d9be82" />
+              <path d="M46 80 C46 42, 114 42, 114 80 Z" fill="#e6cfa0" />
+              <rect x="46" y="70" width="68" height="8" fill="#2b211a" />
+              <path d="M55 56 Q80 52 105 56" stroke="#cfb378" stroke-width="2" fill="none" />
+            </svg>
+          )}
+
+          {item.tipoSvg === "jarron" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <rect x="68" y="18" width="24" height="10" fill="#236468" />
+              <path d="M68 28 C40 36, 40 98, 80 98 C120 98, 120 36, 92 28 Z" fill="#236468" />
+              <line x1="53" y1="52" x2="107" y2="52" stroke="#f0c45a" stroke-width="3" />
+              <line x1="53" y1="74" x2="107" y2="74" stroke="#f0c45a" stroke-width="3" />
+              <circle cx="68" cy="63" r="2.5" fill="#f0c45a" />
+              <circle cx="80" cy="63" r="2.5" fill="#f0c45a" />
+              <circle cx="92" cy="63" r="2.5" fill="#f0c45a" />
+            </svg>
+          )}
+
+          {item.tipoSvg === "aretes" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <line x1="58" y1="16" x2="58" y2="30" stroke="#bfa036" stroke-width="2.5" />
+              <path d="M58 30 C42 50, 42 75, 58 92 C74 75, 74 50, 58 30 Z" fill="none" stroke="#bfa036" stroke-width="3" />
+              <path d="M58 42 C49 54, 49 70, 58 80 C67 70, 67 54, 58 42 Z" fill="none" stroke="#bfa036" stroke-width="2.5" />
+              <line x1="102" y1="16" x2="102" y2="30" stroke="#bfa036" stroke-width="2.5" />
+              <path d="M102 30 C86 50, 86 75, 102 92 C118 75, 118 50, 102 30 Z" fill="none" stroke="#bfa036" stroke-width="3" />
+              <path d="M102 42 C93 54, 93 70, 102 80 C111 70, 111 54, 102 42 Z" fill="none" stroke="#bfa036" stroke-width="2.5" />
+            </svg>
+          )}
+
+          {item.tipoSvg === "macana" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <polygon points="36,24 74,24 80,34 86,24 124,24 112,92 48,92" fill="#a84323" />
+              <line x1="46" y1="45" x2="114" y2="45" stroke="#2b211a" stroke-width="4" stroke-dasharray="6,6" />
+              <line x1="49" y1="62" x2="111" y2="62" stroke="#2b211a" stroke-width="4" stroke-dasharray="6,6" />
+              <line x1="52" y1="79" x2="108" y2="79" stroke="#2b211a" stroke-width="4" stroke-dasharray="6,6" />
+              <path d="M52 92 v10 M60 92 v10 M68 92 v10 M76 92 v10 M84 92 v10 M92 92 v10 M100 92 v10 M108 92 v10" stroke="#a84323" stroke-width="2" />
+            </svg>
+          )}
+
+          {item.tipoSvg === "taza" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <path d="M74 14 Q70 22 74 28" stroke="#c2b29b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path d="M86 14 Q82 22 86 28" stroke="#c2b29b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path d="M106 46 C126 46, 126 76, 104 76" stroke="#8f4528" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M50 36 H108 V68 C108 90, 92 96, 79 96 C66 96, 50 90, 50 68 Z" fill="#8f4528" />
+            </svg>
+          )}
+
+          {item.tipoSvg === "bolso" && (
+            <svg viewBox="0 0 160 120" width="140" height="110">
+              <path d="M58 44 C58 20, 102 20, 102 44" stroke="#614d36" stroke-width="4.5" fill="none" />
+              <polygon points="44,44 116,44 108,94 52,94" fill="#d9be82" />
+              <line x1="47" y1="60" x2="113" y2="60" stroke="#bfa263" stroke-width="1.5" />
+              <line x1="49" y1="77" x2="111" y2="77" stroke="#bfa263" stroke-width="1.5" />
+              <line x1="66" y1="44" x2="68" y2="94" stroke="#bfa263" stroke-width="1.5" />
+              <line x1="80" y1="44" x2="80" y2="94" stroke="#bfa263" stroke-width="1.5" />
+              <line x1="94" y1="44" x2="92" y2="94" stroke="#bfa263" stroke-width="1.5" />
+            </svg>
+          )}
+        </div>
+
+        <div class="product-info">
+          <span class="badge">{item.categoria}</span>
+          <h2 class="product-name">{item.nombre}</h2>
+          <p class="product-desc">{item.descripcion}</p>
+          <div class="product-bottom">
+            <span class="price">{item.precio}</span>
+            <button class="btn-add" data-producto={item.nombre}>Agregar</button>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

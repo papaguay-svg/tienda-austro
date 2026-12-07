@@ -1,0 +1,28 @@
+---
+const pathname = Astro.url.pathname;
+---
+
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="/" class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2">
+          <path d="M2 16h20M6 16c0-4 2.5-7 6-7s6 3 6 7" />
+        </svg>
+      </span>
+      <span class="brand-name">Tienda Austro</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/" class:list={["nav-link", { active: pathname === "/" }]}>
+        Inicio
+      </a>
+      <a href="/catalogo" class:list={["nav-link", { active: pathname.startsWith("/catalogo") }]}>
+        Productos
+      </a>
+      <a href="/nosotros" class:list={["nav-link", { active: pathname.startsWith("/nosotros") }]}>
+        Nosotros
+      </a>
+    </nav>
+  </div>
+</header>

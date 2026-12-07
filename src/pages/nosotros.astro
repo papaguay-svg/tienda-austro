@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Nosotros - Tienda Austro">
+  <section class="page-container">
+    <h1 class="page-title">Nosotros</h1>
+    <p class="page-subtitle">
+      Impulsamos el trabajo de artesanos y talleres del Austro ecuatoriano.
+    </p>
+
+    <div class="about-box">
+      <p>
+        En <strong>Tienda Austro</strong> conectamos piezas elaboradas con técnicas tradicionales de Cuenca,
+        Sígsig, Gualaceo y Chordeleg con personas que valoran lo hecho a mano, la identidad local y los
+        materiales auténticos.
+      </p>
+    </div>
+
+    <h2 class="section-subtitle">Por qué comprar con nosotros</h2>
+
+    <div class="beneficios-grid">
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio justo local"
+        texto="Trabajamos directamente con maestros artesanos para reconocer el valor real de cada pieza."
+      />
+      <Beneficio
+        icono="✨"
+        titulo="Oficios tradicionales"
+        texto="Paja toquilla, cerámica esmaltada, ikat y filigrana elaborados con técnicas transmitidas por generaciones."
+      />
+      <Beneficio
+        icono="📦"
+        titulo="Entrega cuidadosa"
+        texto="Empacamos cada producto con protección para que llegue en excelente estado dentro de Cuenca."
+      />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  icono: string;
+  titulo: string;
+  texto: string;
+}
+
+const { icono, titulo, texto } = Astro.props;
+---
+
+<article class="beneficio-card">
+  <span class="beneficio-icono" aria-hidden="true">{icono}</span>
+  <h3 class="beneficio-titulo">{titulo}</h3>
+  <p class="beneficio-texto">{texto}</p>
+</article>
